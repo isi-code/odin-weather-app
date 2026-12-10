@@ -12,6 +12,7 @@
 
 :root{
   --spacing:0.3rem;
+  --accent-color:rgb(58, 58, 195);
 }
 
 body {
@@ -28,7 +29,8 @@ body {
   text-align: center;
 }
 
-#weatherApp section {
+#weatherApp .formSect,
+.forecastSect .appInstructions {
   width:clamp(12rem, 75%, 30rem);
   margin: auto;
 }
@@ -54,6 +56,10 @@ form input {
 button {
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
   margin: auto;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: calc(var(--spacing) * 3);
 }
 
 fieldset div.tempMetric {
@@ -62,7 +68,9 @@ fieldset div.tempMetric {
   justify-content: space-evenly;
 }
 
-form label, fieldset input[type=radio] {
+form label,
+button,
+fieldset input[type=radio] {
   cursor: pointer;
 }
 
@@ -73,10 +81,11 @@ fieldset input[type=radio] {
 .forecastSect {
   display:flex;
   flex-direction:column;
-  gap:1.2rem;
+  margin: calc(var(--spacing) * 4);
+  gap:calc(var(--spacing) * 4);
 }
 
-.forecastSect > div:first-of-type {
+.forecastSect .appInstructions {
   background-color: rgb(239, 244, 243);
   border: var(--spacing) solid black;
   padding: calc(var(--spacing) * 3);

@@ -139,6 +139,7 @@ export class WeatherAppDom {
           prop: {
             textContent:
               'This is a weather app that to consult the weather forecast from any location. It works using the visual crossing API. \n To consult the weather app you just have to complete the form fillling out the location name, the number of days to display and choose if the temperature should be on celsius or farenheit.',
+            className:"appInstructions"
           },
         },
       ],
@@ -327,7 +328,7 @@ export class WeatherAppDom {
           children: [
             { tag: 'p', prop: { textContent: description } },
             {
-              tag: 'span',
+              tag: 'strong',
               prop: {
                 textContent: `${temp} ${tempSymbol}`,
                 className: 'tempValue',
@@ -335,9 +336,9 @@ export class WeatherAppDom {
               },
             },
             {
-              tag: 'small',
+              tag: 'span',
               prop: {
-                textContent: `Feels like:`,
+                textContent: 'Feels like: ',
               },
               children: [
                 {
